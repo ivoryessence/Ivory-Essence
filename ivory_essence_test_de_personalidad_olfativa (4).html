@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ivory Essence</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f7f3ee; /* beige suave */
+      color: #E2B879;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background-color: #ffffff;
+      min-height: 100vh;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 3rem;
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #8a7f73;
+      margin-bottom: 40px;
+    }
+
+    .question {
+      margin-bottom: 25px;
+    }
+
+    .question h3 {
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    button {
+      display: block;
+      margin: 40px auto 0;
+      padding: 12px 30px;
+      background-color: #e6dfd6;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #d8cfc4;
+    }
+
+    .result {
+      margin-top: 40px;
+      padding: 20px;
+      background-color: #f7f3ee;
+      border-radius: 12px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>IVORY ESSENCE</h1>
+    <p class="subtitle">No se trata de oler como todos, sino de sentirte como tu.</p>
+
+    <form id="quiz">
+      <div class="question">
+        <h3>1. ¿Cómo te gustaría que los demás te perciban?</h3>
+        <label><input type="radio" name="q1" value="fresco" /> Natural y fresco</label>
+        <label><input type="radio" name="q1" value="elegante" /> Elegante y sofisticado</label>
+        <label><input type="radio" name="q1" value="intenso" /> Intenso y memorable</label>
+      </div>
+
+      <div class="question">
+        <h3>2. ¿En qué momento usarías más tu loción?</h3>
+        <label><input type="radio" name="q2" value="fresco" /> Día a día</label>
+        <label><input type="radio" name="q2" value="elegante" /> Eventos especiales</label>
+        <label><input type="radio" name="q2" value="intenso" /> Noches o citas</label>
+      </div>
+
+      <div class="question">
+        <h3>3. ¿Qué sensación quieres proyectar?</h3>
+        <label><input type="radio" name="q3" value="fresco" /> Limpieza y calma</label>
+        <label><input type="radio" name="q3" value="elegante" /> Seguridad y clase</label>
+        <label><input type="radio" name="q3" value="intenso" /> Pasión y misterio</label>
+      </div>
+
+      <button type="button" onclick="showResult()">Ver recomendación</button>
+    </form>
+
+    <div class="result" id="result"></div>
+  </div>
+
+  <script>
+    function showResult() {
+      const answers = document.querySelectorAll('input[type="radio"]:checked');
+      if (answers.length < 3) {
+        alert('Por favor responde todas las preguntas');
+        return;
+      }
+
+      let score = { fresco: 0, elegante: 0, intenso: 0 };
+      answers.forEach(a => score[a.value]++);
+
+      let recommendation = '';
+
+      if (score.fresco >= score.elegante && score.fresco >= score.intenso) {
+        recommendation = '<h3>Tu aroma ideal</h3><p>Las lociones frescas y cítricas son perfectas para ti. Notas como bergamota, limón, té verde o flores blancas resaltarán tu esencia natural y limpia.</p>';
+      } else if (score.elegante >= score.intenso) {
+        recommendation = '<h3>Tu aroma ideal</h3><p>Te favorecen las fragancias elegantes y suaves. Busca notas amaderadas, vainilla ligera, iris o almizcle que transmitan sofisticación y equilibrio.</p>';
+      } else {
+        recommendation = '<h3>Tu aroma ideal</h3><p>Los aromas intensos y envolventes van contigo. Notas orientales, ámbar, especias, cuero o maderas profundas realzarán tu carácter y presencia.</p>';
+      }
+
+      const resultDiv = document.getElementById('result');
+      resultDiv.innerHTML = recommendation;
+      resultDiv.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
